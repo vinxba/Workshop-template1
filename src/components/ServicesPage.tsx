@@ -49,18 +49,6 @@ const steps = [
   { num: '03', title: 'We Will Work With Your Car', desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis.' },
 ]
 
-const fallbackImage = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`
-  <svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
-    <rect width="100%" height="100%" fill="#111827" />
-    <rect x="40" y="40" width="820" height="520" rx="28" fill="#1f2937" stroke="#f59e0b" stroke-width="4" />
-    <circle cx="720" cy="170" r="90" fill="#f59e0b" opacity="0.15" />
-    <path d="M240 390h420c24 0 44-20 44-44V252c0-24-20-44-44-44H240c-24 0-44 20-44 44v94c0 24 20 44 44 44Z" fill="#f59e0b" opacity="0.2" />
-    <path d="M262 346 418 224l76 97 82-121 82 168Z" fill="#f59e0b" opacity="0.9" />
-    <text x="450" y="320" text-anchor="middle" fill="#f59e0b" font-size="60" font-family="Arial, sans-serif" font-weight="700">Service</text>
-    <text x="450" y="380" text-anchor="middle" fill="#f3f4f6" font-size="26" font-family="Arial, sans-serif">Image unavailable</text>
-  </svg>
-`)}`
-
 // Lightweight scroll-reveal wrapper — fades + rises into place the first time
 // it enters the viewport, then stays put. No animation libraries required.
 function Reveal({ children, delay = 0, className = '' }) {
@@ -97,13 +85,6 @@ function Reveal({ children, delay = 0, className = '' }) {
 }
 
 export default function ServicesPage() {
-  const [failedImages, setFailedImages] = useState<Record<number, boolean>>({})
-  const [heroImageFailed, setHeroImageFailed] = useState(false)
-
-  const handleImageError = (index: number) => {
-    setFailedImages((prev) => ({ ...prev, [index]: true }))
-  }
-
   return (
     <div>
       <PageBanner title="Services" breadcrumbs={[{ label: 'Services' }]} />
@@ -131,10 +112,9 @@ export default function ServicesPage() {
                 <div className="group bg-navy-light border border-white/10 rounded-xl overflow-hidden hover:border-gold/30 hover:-translate-y-1 transition-all duration-300">
                   <div className="relative h-56 overflow-hidden">
                     <img
-                      src={failedImages[i] ? fallbackImage : service.image}
+                      src={service.image}
                       alt={service.title}
                       loading="lazy"
-                      onError={() => handleImageError(i)}
                       className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-navy/10" />
@@ -189,10 +169,9 @@ export default function ServicesPage() {
             <Reveal delay={150}>
               <div className="group relative rounded-2xl overflow-hidden h-[500px] border border-white/10">
                 <img
-                  src={heroImageFailed ? fallbackImage : 'https://images.unsplash.com/photo-1619431856706-ca2cc58258f6?auto=format&fit=crop&w=1200&q=80'}
+                  src="https://images.unsplash.com/photo-1619431856706-ca2cc58258f6?auto=format&fit=crop&w=1200&q=80"
                   alt="Detailed sports car ready for pickup"
                   loading="lazy"
-                  onError={() => setHeroImageFailed(true)}
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy/70 via-navy/10 to-transparent" />

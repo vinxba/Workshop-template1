@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { MapPin, Phone, Clock, ChevronDown, Menu, X } from 'lucide-react'
 
 export default function Header() {
@@ -7,6 +7,7 @@ export default function Header() {
   const [servicesOpen, setServicesOpen] = useState(false)
   const [pagesOpen, setPagesOpen] = useState(false)
   const location = useLocation()
+  const navigate = useNavigate()
 
   const isActive = (path: string) => location.pathname === path
 
@@ -17,6 +18,20 @@ export default function Header() {
 
   const closeServicesMenu = () => setServicesOpen(false)
   const toggleServicesMenu = () => setServicesOpen((prev) => !prev)
+
+  const handleServicesNavigation = () => {
+    closeServicesMenu()
+
+    if (location.pathname === '/services') {
+      const target = document.getElementById('services-list')
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        return
+      }
+    }
+
+    navigate('/services#services-list')
+  }
 
   return (
     <header className="w-full">
@@ -74,7 +89,7 @@ export default function Header() {
             >
               <button
                 type="button"
-                onClick={toggleServicesMenu}
+                onClick={handleServicesNavigation}
                 className="flex items-center gap-1 text-sm font-medium text-white hover:text-gold transition-colors"
               >
                 SERVICES <ChevronDown className="w-3.5 h-3.5" />
@@ -122,7 +137,16 @@ export default function Header() {
           <div className="lg:hidden bg-navy-light border-t border-white/10 px-4 py-4 space-y-3">
             <Link to="/" onClick={() => setMobileOpen(false)} className="block text-sm font-medium text-white hover:text-gold">HOMEPAGE</Link>
             <Link to="/about" onClick={() => setMobileOpen(false)} className="block text-sm font-medium text-white hover:text-gold">ABOUT US</Link>
-            <Link to="/services#services-list" onClick={() => setMobileOpen(false)} className="block text-sm font-medium text-white hover:text-gold">SERVICES</Link>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false)
+                handleServicesNavigation()
+              }}
+              className="block text-sm font-medium text-white hover:text-gold"
+            >
+              SERVICES
+            </button>
             <Link to="/appointment" onClick={() => setMobileOpen(false)} className="block text-sm font-medium text-white hover:text-gold">APPOINTMENT</Link>
             <Link to="/contact" onClick={() => setMobileOpen(false)} className="block text-sm font-medium text-white hover:text-gold">CONTACT US</Link>
           </div>

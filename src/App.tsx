@@ -13,19 +13,21 @@ function ScrollToTop() {
   const { pathname, hash } = useLocation()
 
   useEffect(() => {
-    if (hash) {
-      const id = hash.replace('#', '')
-      const element = document.getElementById(id)
+    const id = hash.replace('#', '')
+    const timeout = window.setTimeout(() => {
+      if (id) {
+        const element = document.getElementById(id)
 
-      if (element) {
-        requestAnimationFrame(() => {
+        if (element) {
           element.scrollIntoView({ behavior: 'smooth', block: 'start' })
-        })
-        return
+          return
+        }
       }
-    }
 
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }, 50)
+
+    return () => window.clearTimeout(timeout)
   }, [pathname, hash])
 
   return null

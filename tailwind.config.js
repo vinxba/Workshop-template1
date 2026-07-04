@@ -17,5 +17,15 @@ export default {
       },
     },
   },
+  theme: {
+  extend: {
+    keyframes: {
+      'subtle-zoom': {
+        '0%, 100%': { transform: 'scale(1.02)' },
+        '50%': { transform: 'scale(1.06)' },
+      }
+    }
+  }
+},
   plugins: [],
 };
