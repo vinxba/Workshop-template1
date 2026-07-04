@@ -9,12 +9,12 @@
   --color-navy-lighter: #1e293b;
 }
 
-@theme inline {
-  --color-gold: var(--color-gold);
-  --color-gold-dark: var(--color-gold-dark);
-  --color-navy: var(--color-navy);
-  --color-navy-light: var(--color-navy-light);
-  --color-navy-lighter: var(--color-navy-lighter);
+@theme {
+  --color-gold: #f59e0b;
+  --color-gold-dark: #d97706;
+  --color-navy: #0b1120;
+  --color-navy-light: #111827;
+  --color-navy-lighter: #1e293b;
 }
 
 html {
